@@ -1,4 +1,5 @@
 // Approach: decode input as latin1 so every byte maps to one character.
+// Latin1 decoding is byte-exact for arbitrary UTF-8 text because each byte maps to the character of the same code point, and re-encoding the joined result as latin1 restores the original bytes.
 // Split on LF and walk the lines from the end with a Set of lines already seen.
 // Lines not yet seen are exactly the last occurrences, collected in reverse order.
 // Reverse those kept lines and join them back with LF endings.
