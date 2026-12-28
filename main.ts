@@ -7,6 +7,22 @@ const inputName = readdirSync(inputDirectory).find((entry) => entry.endsWith(".i
 const inputPath = join(inputDirectory, inputName);
 const bytes = readFileSync(inputPath);
 
+function calculateLineHash(
+  bytes: Uint8Array,
+  lineStart: number,
+  lineEnd: number,
+  length: number,
+): number {
+  let hash = 2166136261;
+  for (let index = lineStart; index < lineEnd; index++) {
+    hash ^= bytes[index];
+    hash = Math.imul(hash, 16777619);
+  }
+  hash ^= length;
+  hash = Math.imul(hash, 16777619);
+  return hash;
+}
+
 let end = bytes.length;
 if (end > 0 && bytes[end - 1] === 10) {
   end--;
@@ -24,13 +40,7 @@ for (;;) {
     const lineStart = position + 1;
     const length = lineEnd - lineStart;
 
-    let hash = 2166136261;
-    for (let index = lineStart; index < lineEnd; index++) {
-      hash ^= bytes[index];
-      hash = Math.imul(hash, 16777619);
-    }
-    hash ^= length;
-    hash = Math.imul(hash, 16777619);
+    const hash = calculateLineHash(bytes, lineStart, lineEnd, length);
 
     const candidates = linesByHash.get(hash);
     let alreadySeen = false;
