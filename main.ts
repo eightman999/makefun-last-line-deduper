@@ -1,3 +1,7 @@
+// Approach: decode input as latin1 so every byte maps to one character.
+// Split on LF and walk the lines from the end with a Set of lines already seen.
+// Lines not yet seen are exactly the last occurrences, collected in reverse order.
+// Reverse those kept lines and join them back with LF endings.
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 const inputDir = process.env.MAKEFUN_INPUT_DIR || "/input";
